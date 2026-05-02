@@ -1,86 +1,152 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invoice Form</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="invoice">
-    <header class="header">
-      <div>
-        <h1>YOUR COMPANY</h1>
-        <p>123 Business Street</p>
-        <p>Bronx, NY 10453</p>
-        <p>your@email.com | (555) 123-4567</p>
-      </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Invoice Form</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="invoice">
+      <header class="header">
+        <div>
+          <h1>YOUR COMPANY</h1>
+          <p>123 Business Street</p>
+          <p>Bronx, NY 10453</p>
+          <p>your@email.com | (555) 123-4567</p>
+        </div>
 
-      <div class="invoice-info">
-        <h2>INVOICE</h2>
-        <p><strong>Invoice #:</strong> 001</p>
-        <p><strong>Date:</strong> April 27, 2026</p>
-      </div>
-    </header>
+        <div class="invoice-info">
+          <h2>INVOICE</h2>
 
-    <section class="details">
-      <div>
-        <h3>Bill To</h3>
-        <p>Customer Name</p>
-        <p>Customer Address</p>
-        <p>customer@email.com</p>
-      </div>
+          <label>
+            Invoice #:
+            <input type="text" value="001" />
+          </label>
 
-      <div>
-        <h3>For</h3>
-        <p>Website Design Project</p>
-        <p>Invoice Form Layout</p>
-      </div>
-    </section>
+          <label>
+            Date:
+            <input type="date" id="invoiceDate" />
+          </label>
+        </div>
+      </header>
 
-    <section class="table-section">
-      <table>
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th>Qty</th>
-            <th>Unit Price</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>HTML Page Design</td>
-            <td>1</td>
-            <td>$50.00</td>
-            <td>$50.00</td>
-          </tr>
-          <tr>
-            <td>CSS Styling</td>
-            <td>1</td>
-            <td>$40.00</td>
-            <td>$40.00</td>
-          </tr>
-          <tr>
-            <td>Responsive Layout</td>
-            <td>1</td>
-            <td>$30.00</td>
-            <td>$30.00</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <section class="details">
+        <div>
+          <h3>Bill To</h3>
 
-    <section class="totals">
-      <p><span>Subtotal:</span> $120.00</p>
-      <p><span>Tax:</span> $10.00</p>
-      <p class="grand-total"><span>Total:</span> $130.00</p>
-    </section>
+          <label>Customer Name</label>
+          <input type="text" placeholder="Enter customer name" />
 
-    <footer>
-      <p><strong>Notes:</strong> Thank you for your business.</p>
-      <p>Please contact us if you have any questions about this invoice.</p>
-    </footer>
-  </main>
-</body>
+          <label>Customer Address</label>
+          <input type="text" placeholder="Enter customer address" />
+
+          <label>Customer Phone</label>
+          <input type="tel" placeholder="Enter phone number" />
+        </div>
+
+        <div>
+          <h3>For</h3>
+
+          <label>Product/Service Description</label>
+          <textarea placeholder="Describe the product or service"></textarea>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+
+          <tbody id="itemsTable">
+            <tr>
+              <td>
+                <input type="text" value="HTML Page Design" />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  class="amount"
+                  value="50"
+                  min="0"
+                  step="0.01"
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input type="text" value="CSS Styling" />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  class="amount"
+                  value="40"
+                  min="0"
+                  step="0.01"
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input type="text" value="Responsive Layout" />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  class="amount"
+                  value="30"
+                  min="0"
+                  step="0.01"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="button" id="addRowBtn">Add Row</button>
+        <button type="button" id="clearBtn">Clear</button>
+      </section>
+
+      <section class="totals">
+        <p>
+          <span>Subtotal:</span>
+          <strong id="subtotal">$0.00</strong>
+        </p>
+
+        <p>
+          <span>Tax Rate:</span>
+          <input type="number" id="taxRate" value="8.875" min="0" step="0.01" />
+        </p>
+
+        <p>
+          <span>Tax:</span>
+          <strong id="taxAmount">$0.00</strong>
+        </p>
+
+        <p>
+          <span>Other Costs:</span>
+          <input type="number" id="otherCosts" value="0" min="0" step="0.01" />
+        </p>
+
+        <p class="grand-total">
+          <span>Total:</span>
+          <strong id="grandTotal">$0.00</strong>
+        </p>
+      </section>
+
+      <footer>
+        <p><strong>Notes:</strong> Thank you for your business.</p>
+        <p>Please contact us if you have any questions about this invoice.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
